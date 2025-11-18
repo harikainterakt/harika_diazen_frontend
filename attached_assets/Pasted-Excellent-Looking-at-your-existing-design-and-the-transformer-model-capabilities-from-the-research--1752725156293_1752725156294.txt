@@ -1,0 +1,165 @@
+Excellent! Looking at your existing design and the transformer model capabilities from the research papers, here's how to integrate the new molecular optimization transformer into your current architecture:
+
+## Integration Strategy for Transformer Model
+
+### 1. **Extend Generation Mode Selector**
+
+Add a new mode to your existing 4 REINVENT workflows:
+- **Neighborhood Explorer**: Exhaustive chemical space exploration using the transformer model
+  - This would be the primary interface for the new similarity-regularized transformer
+  - Position it as a complementary tool to existing REINVENT modes
+
+### 2. **Enhanced Left Panel Controls**
+
+#### For the new "Neighborhood Explorer" mode:
+
+**A. Model Configuration Section**
+- **Model Selection Dropdown**:
+  - "Transformer (Binary Fingerprints)"
+  - "Transformer (Count Fingerprints)" 
+  - "Transformer + Regularization (λ=10)"
+  - Option to load custom fine-tuned models
+
+**B. Exploration Parameters**:
+- **Beam Size Slider** (100 - 30,000)
+  - Dynamic estimate of computation time
+  - Memory usage indicator
+  - "Exhaustiveness vs Speed" visual guide
+- **Similarity Threshold** (0.5 - 1.0)
+  - Real-time neighborhood size estimation
+  - Visual indicator showing expected molecule count
+- **NLL Cutoff** (optional)
+  - Precedence threshold control
+  - Tooltip explaining precedence concept
+
+**C. Advanced Transformer Options**:
+- **Sampling Strategy**:
+  - Beam Search (deterministic)
+  - Multinomial Sampling (stochastic)
+- **Diversity Controls**:
+  - Unique structures only toggle
+  - Stereoisomer handling options
+- **Custom Constraints**:
+  - Property-based filtering during generation
+  - Substructure requirements
+
+### 3. **Right Panel Enhancements**
+
+#### Add New Visualization Tabs:
+
+**A. Chemical Space Explorer Tab**
+- **Neighborhood Visualization**:
+  - Central source molecule with generated molecules radiating outward
+  - Distance = 1/similarity (closer = more similar)
+  - Size = precedence (larger = higher precedence/lower NLL)
+  - Interactive zoom/pan with molecule preview on hover
+
+**B. Precedence Analysis Tab**
+- **NLL vs Similarity Scatter Plot**:
+  - Interactive plot showing correlation
+  - Color coding by property ranges
+  - Click to view molecule details
+- **Precedence Distribution**:
+  - Histogram of NLL values
+  - Cumulative distribution function
+
+**C. Neighborhood Statistics Tab**
+- **Coverage Metrics**:
+  - Estimated neighborhood completeness
+  - Comparison to PubChem/ChEMBL coverage
+  - Heavy atom count analysis
+- **Generation Quality**:
+  - Validity percentage gauge
+  - Uniqueness metrics
+  - Top transformations table
+
+### 4. **Integration with Existing Features**
+
+#### Seamless Workflow Integration:
+
+**A. Mol2Mol Enhancement**:
+- Add "Explore Neighbors" button in Mol2Mol results
+- Use transformer to find similar molecules to Mol2Mol outputs
+- Compare REINVENT vs Transformer suggestions
+
+**B. Chemical Series Integration**:
+- Use transformer to expand MMP analysis
+- Find non-obvious transformations missed by MMP
+- Validate series membership using similarity metrics
+
+**C. Docking Pipeline Connection**:
+- Batch dock all generated neighbors
+- Visualize docking scores vs similarity
+- Identify high-affinity similar compounds
+
+### 5. **New UI Components to Add**
+
+**A. Neighborhood Size Estimator Widget**
+```
+┌─────────────────────────────────┐
+│ Expected Neighbors: ~2,450      │
+│ [====>    ] Beam: 5,000        │
+│ Coverage: ~87% of estimated     │
+└─────────────────────────────────┘
+```
+
+**B. Precedence Indicator**
+- Traffic light system for transformation precedence
+- Green: High precedence (common transformation)
+- Yellow: Medium precedence
+- Red: Low precedence (unusual but valid)
+
+**C. Quick Actions Bar**
+- "Find 10 Most Similar" button
+- "Explore Full Neighborhood" (warning for large computations)
+- "Export Neighbor Set" with format options
+
+### 6. **Enhanced Results Table**
+
+Add new columns for transformer-specific metrics:
+- **NLL Score** (sortable)
+- **Precedence Rank**
+- **Similarity to Source**
+- **Transformation Type** (scaffold hop, substitution, etc.)
+
+### 7. **Performance Considerations**
+
+**A. Progressive Loading**:
+- Stream results as beam search progresses
+- Show partial results immediately
+- Background processing for large beam sizes
+
+**B. Caching Strategy**:
+- Cache generated neighborhoods
+- Reuse computations for similar sources
+- Local storage for session persistence
+
+### 8. **User Education Components**
+
+**A. Integrated Glossary**:
+- Hover tooltips for NLL, precedence, beam search
+- Link to methodology explanation
+- Example use cases
+
+**B. Guided Workflows**:
+- "Find Better Analogs" wizard
+- "Explore SAR Space" tutorial
+- "Lead Optimization" workflow
+
+### 9. **Data Export Enhancements**
+
+Extend export functionality with:
+- **Neighborhood Report** (PDF with statistics)
+- **Similarity Matrix** (CSV)
+- **Transformation Network** (GraphML)
+- **Full Analysis Package** (ZIP with all data)
+
+### 10. **Configuration Presets**
+
+Add preset buttons for common tasks:
+- "Quick Explore" (Beam=1000, Similarity>0.8)
+- "Deep Dive" (Beam=10000, Similarity>0.7)
+- "Exhaustive Search" (Beam=30000, Similarity>0.6)
+- "Lead Optimization" (Custom parameters)
+
+This integration maintains your existing design philosophy while adding powerful new capabilities. The transformer model becomes another tool in the molecular designer's toolkit, complementing rather than replacing REINVENT workflows.

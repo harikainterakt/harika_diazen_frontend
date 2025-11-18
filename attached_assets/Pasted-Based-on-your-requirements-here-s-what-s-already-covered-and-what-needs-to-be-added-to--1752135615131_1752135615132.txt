@@ -1,0 +1,123 @@
+Based on your requirements, here's what's **already covered** ✅ and what **needs to be added** ❌ to fully achieve REINVENT's capabilities:
+
+## ✅ **Already Achieved**
+
+### Denovo MOO & Generation
+- **Model selection** (Autoregressive/GFlowNet) ✓
+- **Multiple objectives** (MW, LogP, TPSA) ✓
+- **Model-based objectives** (Solubility) ✓
+- **Docking integration** via DockStream ✓
+- **Basic similarity control** ✓
+
+## ❌ **Missing Features to Add**
+
+### 1. **Selective Binders (Multi-Target Docking)**
+Add a new section for selectivity:
+```
+Selectivity Configuration:
+- Primary Target: [CDK2] Score: > -8.0 kcal/mol
+- Anti-Target 1: [CDK4] Score: < -5.0 kcal/mol  
+- Anti-Target 2: [CDK6] Score: < -5.0 kcal/mol
+- Selectivity Ratio: 100x (minimum)
+```
+
+### 2. **Mol2Mol Advanced Features**
+
+**a) Substructure Masking**
+- Add a **"Define Core Structure"** button
+- Visual molecule editor to highlight/mask regions
+- Toggle: "Preserve highlighted substructure"
+
+**b) Scaffold Hopping Indicator**
+- Add "Allow scaffold changes" toggle
+- Visual preview showing potential scaffold variations
+- Scaffold similarity threshold (separate from overall similarity)
+
+**c) Chemical Series Mode**
+- Dropdown: "Generation Strategy"
+  - Single molecule
+  - Chemical series (multiple related molecules)
+  - Scaffold variations
+
+### 3. **MMP Visualization**
+- Add "View as MMP" toggle in results
+- Show molecule pairs with highlighted changes
+- Property delta display (ΔLogP, ΔMW, etc.)
+
+## **Suggested UI Additions**
+
+### **Generation Mode Selector** (Top Level)
+```
+Generation Mode:
+○ De Novo (from scratch)
+○ Mol2Mol (from seed molecule)
+○ Selective Binder (multi-target)
+○ Chemical Series
+```
+
+### **For Mol2Mol Mode**
+```
+Mol2Mol Configuration:
+├── Seed Structure: [SMILES input]
+├── Similarity Control:
+│   ├── Overall Similarity: [0.0 --- 0.7 --- 1.0]
+│   ├── Scaffold Flexibility: [Rigid / Flexible / Free]
+│   └── Preserve Substructure: [Draw/Select]
+├── Chemical Space Exploration:
+│   ├── Number of Analogs: [10-100]
+│   └── Diversity Within Similarity: [Low/Medium/High]
+```
+
+### **For Selective Binders**
+```
+Selectivity Profile:
+├── Primary Target(s): [+ Add Target]
+│   └── CDK2: Min Score -8.0 kcal/mol
+├── Anti-Targets: [+ Add Anti-Target]  
+│   ├── CDK4: Max Score -5.0 kcal/mol
+│   └── CDK6: Max Score -5.0 kcal/mol
+├── Selectivity Metrics:
+│   ├── Min Selectivity Ratio: 100x
+│   └── Selectivity Weight: 0.8
+```
+
+### **Enhanced Results View**
+```
+Results Display Options:
+├── View Mode:
+│   ├── Grid View (current)
+│   ├── MMP Pairs
+│   ├── Chemical Series Tree
+│   └── Selectivity Matrix
+├── Analysis Tools:
+│   ├── SAR Table
+│   ├── Scaffold Analysis
+│   └── Property Trends
+```
+
+## **Implementation Priority**
+
+### **Phase 1** (Core Mol2Mol)
+1. Add generation mode selector
+2. Implement substructure preservation UI
+3. Add scaffold flexibility control
+
+### **Phase 2** (Selective Binders)
+1. Multi-target docking configuration
+2. Selectivity scoring display
+3. Anti-target specification
+
+### **Phase 3** (Advanced Features)
+1. MMP visualization
+2. Chemical series tree view
+3. SAR analysis tools
+
+## **Key UI Elements to Add**
+
+1. **Molecule Editor**: For substructure marking
+2. **Target List Manager**: Add/remove multiple targets
+3. **Selectivity Dashboard**: Visualize multi-target results
+4. **Series Navigator**: Browse related molecules
+5. **MMP Viewer**: Side-by-side comparison
+
+With these additions, your UI will fully support all REINVENT capabilities including the advanced Mol2Mol features and selective binder generation that are currently missing.

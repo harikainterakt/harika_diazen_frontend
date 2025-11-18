@@ -1,0 +1,201 @@
+## Sample SMILES for REINVENT Product Testing
+
+### **Starter Set - Well-Known Drugs**
+These are good for demos and initial testing:
+
+```javascript
+const starterMolecules = {
+  // Pain/Inflammation
+  "Aspirin": "CC(=O)OC1=CC=CC=C1C(=O)O",
+  "Ibuprofen": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+  "Acetaminophen": "CC(=O)NC1=CC=C(O)C=C1",
+  
+  // CNS Drugs
+  "Caffeine": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+  "Nicotine": "CN1CCCC1C2=CN=CC=C2",
+  "Melatonin": "COC1=CC=C2C(=C1)C(CCN)=CN2",
+  
+  // Antibiotics
+  "Penicillin G": "CC1(C)SC2C(NC(=O)CC3=CC=CC=C3)C(=O)N2C1C(=O)O",
+  "Ciprofloxacin": "C1CC1N2C=C(C(=O)C3=CC(=C(C=C32)N4CCNCC4)F)C(=O)O",
+  
+  // Others
+  "Metformin": "CN(C)C(=N)NC(=N)N",
+  "Atorvastatin": "CC(C)C1=C(C(=C(N1CCC(CC(CC(=O)O)O)O)C2=CC=C(C=C2)F)C3=CC=CC=C3)C(=O)NC4=CC=CC=C4"
+};
+```
+
+### **Lead Optimization Examples**
+Good starting points for optimization:
+
+```javascript
+const leadCompounds = {
+  // Kinase inhibitor scaffolds
+  "Imatinib_scaffold": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CC=CC=N5",
+  
+  // GPCR ligand scaffolds  
+  "Dopamine_analog": "NCCc1ccc(O)c(O)c1",
+  "Serotonin_analog": "NCCc1c[nH]c2ccc(O)cc12",
+  
+  // Protease inhibitor scaffolds
+  "Peptidomimetic": "CC(C)CC(NC(=O)C(C)NC(=O)OCC1=CC=CC=C1)C(=O)NC(CC2=CC=CC=C2)C(=O)O",
+  
+  // Natural product derivatives
+  "Morphine_scaffold": "CN1CCC23C4C1CC5=C2C(=C(C=C5)O)OC3C(C=C4)O"
+};
+```
+
+### **Fragment-Based Drug Design (FBDD)**
+Smaller molecules for fragment growing:
+
+```javascript
+const fragments = {
+  // Basic fragments (MW < 300)
+  "Phenol": "Oc1ccccc1",
+  "Benzimidazole": "c1ccc2c(c1)[nH]cn2",
+  "Pyridine_amide": "O=C(N)c1ccccn1",
+  "Indole": "c1ccc2c(c1)cc[nH]2",
+  "Thiazole": "c1cncs1",
+  
+  // Slightly larger fragments
+  "Benzodiazepine_core": "CN1C(=O)CC(=O)N(C2=CC=CC=C12)C",
+  "Quinoline": "c1ccc2ncccc2c1",
+  "Piperazine_benzyl": "c1ccc(cc1)CN2CCNCC2"
+};
+```
+
+### **Property Range Examples**
+Molecules demonstrating different property ranges:
+
+```javascript
+const propertyExamples = {
+  // Low MW, High LogP
+  "Hexane": "CCCCCC",  // MW: 86, LogP: 3.9
+  
+  // High MW, Low LogP  
+  "Glucose": "C(C1C(C(C(C(O1)O)O)O)O)O",  // MW: 180, LogP: -2.8
+  
+  // Balanced properties
+  "Propranolol": "CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O",  // MW: 259, LogP: 3.0
+  
+  // High TPSA
+  "Captopril": "CC(CS)C(=O)N1CCCC1C(=O)O",  // TPSA: 96.4
+  
+  // Multiple HBD/HBA
+  "Methotrexate": "CN(CC1=CC=C(C=C1)C(=O)NC(CCC(=O)O)C(=O)O)C2=NC3=C(C(=O)N=C(N=C3N2)N)N"
+};
+```
+
+### **Challenging Cases for Testing**
+Complex molecules to test system limits:
+
+```javascript
+const challengingMolecules = {
+  // Macrocycle
+  "Cyclosporine_A": "CCC1NC(=O)C(C(C)C)N(C)C(=O)C(C(C)C)NC(=O)C(C)NC(=O)C(C)NC(=O)C(CC(C)C)N(C)C(=O)C(C(C)C)NC(=O)C(CC(C)C)N(C)C(=O)CN(C)C1=O",
+  
+  // Multiple stereocenters
+  "Paclitaxel": "CC1=C2C(C(=O)C3(C(CC4C(C3C(C(C2(C)C)(CC1OC(=O)C(C(C5=CC=CC=C5)NC(=O)C6=CC=CC=C6)O)O)OC(=O)C7=CC=CC=C7)(CO4)OC(=O)C)O)C)OC(=O)C",
+  
+  // Peptide-like
+  "Octreotide": "CC(C)CC(C(=O)NC(CCCCN)C(=O)NC(CC1=CC=CC=C1)C(=O)NC(CCC(=O)N)C(=O)NC(CC2=CNC3=CC=CC=C32)C(=O)NC(CCCNC(=N)N)C(=O)O)NC(=O)C"
+};
+```
+
+### **Common Scaffolds for Library Generation**
+Templates with attachment points:
+
+```javascript
+const scaffoldTemplates = {
+  // R-groups indicated by *
+  "Biphenyl": "c1ccc(cc1)-c2ccc(cc2)*",
+  "Benzimidazole_R2": "*c1nc2ccccc2n1*",
+  "Piperidine_3R": "*N1CCC(CC1)(*)(*)",
+  "Quinazoline": "c1ccc2c(c1)c(ncn2)*",
+  "Sulfonamide": "c1ccc(cc1)S(=O)(=O)N*"
+};
+```
+
+### **Quick Test Set for Developers**
+A curated set for rapid testing:
+
+```javascript
+const quickTestSet = [
+  {
+    name: "Simple",
+    smiles: "CCO",  // Ethanol
+    description: "Very simple molecule for basic testing"
+  },
+  {
+    name: "Medium",
+    smiles: "CC(=O)OC1=CC=CC=C1C(=O)O",  // Aspirin
+    description: "Common drug, good for property testing"
+  },
+  {
+    name: "Complex",
+    smiles: "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",  // Caffeine
+    description: "Multiple rings, good for 3D visualization"
+  },
+  {
+    name: "Chiral",
+    smiles: "CC(C)C[C@H](NC(=O)[C@H](CC1=CC=CC=C1)NC(=O)OCC2=CC=CC=C2)C(=O)O",
+    description: "Tests stereochemistry handling"
+  },
+  {
+    name: "Invalid",
+    smiles: "CC(C)CC(CC",  // Intentionally broken
+    description: "For error handling testing"
+  }
+];
+```
+
+### **Use Case Specific Sets**
+
+#### **For Multi-Objective Optimization Testing:**
+```javascript
+const mooTestSet = {
+  "Need_better_solubility": "c1ccc2c(c1)ccc3c2cccc3",  // Anthracene - very lipophilic
+  "Need_smaller_MW": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)NCCCN2CCN(CC2)C3=CC=C(C=C3)OC",  // Large molecule
+  "Need_fewer_HBD": "NC(=O)C1=CC=CC=C1NC(=O)NC2=CC=CC=C2"  // Multiple HBD
+};
+```
+
+#### **For Selective Binding Testing:**
+```javascript
+const selectiveBindingTest = {
+  "Kinase_selective": "CC1=C(C=C(C=C1)NC(=O)C2=CC=CC=C2)NC3=NC=NC(=N3)C4=CC=CC=C4",
+  "GPCR_selective": "CN1CCC(CC1)OC(C2=CC=CC=C2)C3=CC=CC=C3"
+};
+```
+
+### **Implementation Tips for Developers**
+
+```javascript
+// Preset categories for dropdown menu
+const moleculeCategories = {
+  "common_drugs": ["Aspirin", "Ibuprofen", "Caffeine"],
+  "fragments": ["Phenol", "Benzimidazole", "Pyridine"],
+  "complex": ["Paclitaxel", "Cyclosporine A"],
+  "test_cases": ["Simple", "Invalid", "Chiral"]
+};
+
+// Property ranges for different molecule types
+const expectedProperties = {
+  "drug_like": {
+    mw: [150, 500],
+    logp: [-0.5, 5],
+    tpsa: [20, 130],
+    hbd: [0, 5],
+    hba: [0, 10]
+  },
+  "fragment": {
+    mw: [100, 300],
+    logp: [-1, 3],
+    tpsa: [0, 80],
+    hbd: [0, 3],
+    hba: [0, 6]
+  }
+};
+```
+
+These SMILES examples provide comprehensive coverage for testing all aspects of the REINVENT system, from simple validation to complex multi-objective optimization scenarios.

@@ -1,0 +1,450 @@
+# Comprehensive Molecular Design Platform - Design Specification
+## Combining REINVENT & Transformer-based Molecular Optimization
+
+---
+
+## 1. Executive Overview
+
+### Platform Vision
+A unified molecular design platform that combines traditional REINVENT workflows with state-of-the-art transformer-based molecular optimization, providing chemists with comprehensive tools for drug discovery and lead optimization.
+
+### Key Capabilities
+- **5 Generation Modes**: De novo MOO, Mol2Mol, Selective Binders, Chemical Series, and Neighborhood Explorer
+- **Exhaustive Chemical Space Exploration**: Using similarity-regularized transformers
+- **Multi-objective Optimization**: Balancing multiple molecular properties
+- **Integrated Docking**: Real-time binding affinity predictions
+- **Advanced Visualization**: 2D/3D structures, chemical space, and SAR analysis
+
+---
+
+## 2. User Interface Architecture
+
+### 2.1 Overall Layout Structure
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        HEADER (Purple Gradient)                      │
+│  [Diagen Logo] | Mode Selector | User: [Name] | Help | Settings    │
+├─────────────────────────┬───────────────────────────────────────────┤
+│                         │                                           │
+│     LEFT PANEL (30%)    │          RIGHT PANEL (70%)              │
+│                         │                                           │
+│  ┌──────────────────┐   │  ┌────────────────────────────────────┐ │
+│  │ Generation Mode  │   │  │   Visualization & Results Area     │ │
+│  │    Selector      │   │  │                                    │ │
+│  └──────────────────┘   │  │  [Tabbed Interface with Multiple  │ │
+│                         │  │   Visualization Options]           │ │
+│  ┌──────────────────┐   │  │                                    │ │
+│  │  Input Module    │   │  └────────────────────────────────────┘ │
+│  │  - SMILES Entry  │   │                                         │
+│  │  - Structure     │   │  ┌────────────────────────────────────┐ │
+│  │    Drawing       │   │  │     Results Table & Export         │ │
+│  └──────────────────┘   │  │                                    │ │
+│                         │  └────────────────────────────────────┘ │
+│  ┌──────────────────┐   │                                         │
+│  │ Mode-Specific    │   │  ┌────────────────────────────────────┐ │
+│  │ Configuration    │   │  │    Statistics & Metrics Panel      │ │
+│  └──────────────────┘   │  └────────────────────────────────────┘ │
+│                         │                                           │
+└─────────────────────────┴───────────────────────────────────────────┘
+```
+
+### 2.2 Header Section
+
+**Components:**
+- **Diagen Branding**: Logo with purple gradient background
+- **Mode Indicator**: Current generation mode with quick-switch dropdown
+- **User Profile**: Avatar, name, and account menu
+- **Global Actions**: 
+  - Help (contextual documentation)
+  - Settings (preferences, API keys)
+  - Notifications (job status, alerts)
+
+---
+
+## 3. Left Panel - Control Center (30%)
+
+### 3.1 Generation Mode Selector
+
+**Enhanced Mode Selection** with visual cards:
+
+```
+┌─────────────────────────────────────────┐
+│        SELECT GENERATION MODE           │
+├─────────────────────────────────────────┤
+│ ┌───────────┐ ┌───────────┐ ┌─────────┐│
+│ │ De novo   │ │ Mol2Mol   │ │Selective││
+│ │   MOO     │ │           │ │ Binders ││
+│ └───────────┘ └───────────┘ └─────────┘│
+│ ┌───────────┐ ┌───────────┐           │
+│ │ Chemical  │ │Neighborhood│           │
+│ │  Series   │ │ Explorer   │ [NEW]     │
+│ └───────────┘ └───────────┘           │
+└─────────────────────────────────────────┘
+```
+
+**Mode Descriptions:**
+1. **De novo MOO**: Multi-objective optimization from scratch
+2. **Mol2Mol**: Transform existing molecules
+3. **Selective Binders**: Design molecules for specific targets
+4. **Chemical Series**: MMP analysis for series optimization
+5. **Neighborhood Explorer** [NEW]: Exhaustive chemical space exploration using transformers
+
+### 3.2 Universal Input Module
+
+```
+┌─────────────────────────────────────────┐
+│          MOLECULE INPUT                 │
+├─────────────────────────────────────────┤
+│ SMILES: [________________] [Validate]   │
+│         [Draw Structure] [Upload File]  │
+│                                         │
+│ ┌─────────────────────────────────────┐│
+│ │      [2D Structure Display]         ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ Properties:                             │
+│ MW: 234.5 | LogP: 2.1 | TPSA: 45.2    │
+│ HBD: 2 | HBA: 4 | RotB: 3             │
+│                                         │
+│ [Use Template ▼] [Recent Molecules ▼]   │
+└─────────────────────────────────────────┘
+```
+
+### 3.3 Mode-Specific Configuration Panels
+
+#### 3.3.1 De novo MOO Configuration
+```
+┌─────────────────────────────────────────┐
+│        DE NOVO CONFIGURATION            │
+├─────────────────────────────────────────┤
+│ Model Type:                             │
+│ ○ Autoregressive  ● GFlowNet           │
+│                                         │
+│ Objectives:                             │
+│ ☑ QED Score      Weight: [===|    ] 0.7│
+│ ☑ Docking Score  Weight: [=====|  ] 0.8│
+│ ☑ SA Score       Weight: [==|     ] 0.3│
+│ ☑ LogP Range     Weight: [====|   ] 0.6│
+│ [+ Add Custom Objective]                │
+│                                         │
+│ Molecules to Generate: [100]            │
+│ Diversity Penalty: [====|     ] 0.4     │
+└─────────────────────────────────────────┘
+```
+
+#### 3.3.2 Mol2Mol Configuration
+```
+┌─────────────────────────────────────────┐
+│         MOL2MOL CONFIGURATION           │
+├─────────────────────────────────────────┤
+│ Transformation Type:                    │
+│ ● Scaffold Hopping                      │
+│ ○ Side Chain Modification               │
+│ ○ Bioisosteric Replacement             │
+│                                         │
+│ Preserve Substructure: [SMARTS input]  │
+│ Similarity Range: [0.6] - [0.9]         │
+│                                         │
+│ ☑ Maintain Pharmacophore               │
+│ ☑ Keep Molecular Weight ±50 Da         │
+└─────────────────────────────────────────┘
+```
+
+#### 3.3.3 Neighborhood Explorer Configuration [NEW]
+```
+┌─────────────────────────────────────────┐
+│    NEIGHBORHOOD EXPLORER CONFIG         │
+├─────────────────────────────────────────┤
+│ Transformer Model:                      │
+│ ○ Binary Fingerprints                   │
+│ ● Count Fingerprints + Regularization   │
+│                                         │
+│ Exploration Depth:                      │
+│ Beam Size: [=======|   ] 10,000        │
+│ Est. Time: ~2 min | Neighbors: ~1,500  │
+│                                         │
+│ Similarity Threshold: [====|   ] 0.75   │
+│ NLL Cutoff (optional): [15.0]          │
+│                                         │
+│ Sampling Strategy:                      │
+│ ● Beam Search (Deterministic)           │
+│ ○ Multinomial (Stochastic)             │
+│                                         │
+│ [Quick Explore] [Deep Dive] [Exhaustive]│
+└─────────────────────────────────────────┘
+```
+
+### 3.4 Docking Configuration (Universal)
+```
+┌─────────────────────────────────────────┐
+│        DOCKING CONFIGURATION            │
+├─────────────────────────────────────────┤
+│ ☑ Enable Molecular Docking              │
+│                                         │
+│ Target Selection:                       │
+│ [CDK2 (PDB: 1AQ1) ▼]                  │
+│                                         │
+│ Docking Backend:                        │
+│ ○ AutoDock Vina  ● Glide  ○ rDock     │
+│                                         │
+│ Advanced Settings:                      │
+│ Exhaustiveness: [====|    ] 8           │
+│ Poses to Generate: [5]                  │
+└─────────────────────────────────────────┘
+```
+
+### 3.5 Generation Controls
+```
+┌─────────────────────────────────────────┐
+│ [▶ Generate Molecules]  [Reset] [Save] │
+│                                         │
+│ ☑ Email notification when complete      │
+└─────────────────────────────────────────┘
+```
+
+---
+
+## 4. Right Panel - Results & Visualization (70%)
+
+### 4.1 Enhanced Tabbed Interface
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ Overview | 2D Grid | 3D Space | Properties | Docking |  │
+│ Analysis | Export                                       │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### 4.1.1 Overview Tab
+**Real-time Statistics Dashboard:**
+```
+┌──────────────┬──────────────┬──────────────┬──────────────┐
+│ Generated    │ Valid        │ Unique       │ Avg          │
+│ 1,234        │ 99.2%        │ 95.8%        │ Similarity   │
+│ molecules    │              │              │ 0.82         │
+└──────────────┴──────────────┴──────────────┴──────────────┘
+
+[Progress Bar: ████████░░ 80% Complete]
+
+Top Transformations:
+1. Halogen substitution (F→Cl): 125 instances
+2. Methyl addition: 89 instances
+3. Ring opening: 67 instances
+```
+
+#### 4.1.2 2D Grid View
+**Interactive Molecular Grid:**
+- Paginated grid (20 molecules per page)
+- Hover: Quick property display
+- Click: Detailed view modal
+- Color coding options:
+  - By similarity (gradient)
+  - By property (QED, SA, etc.)
+  - By docking score
+- Multi-select for batch operations
+
+#### 4.1.3 3D Chemical Space Explorer
+**Interactive Visualization:**
+```
+Controls:
+[t-SNE] [PCA] [UMAP] | Color by: [Similarity ▼]
+[Reset View] [Export Image]
+
+Features:
+- Pan, zoom, rotate
+- Lasso selection tool
+- Cluster identification
+- Distance measurements
+- Export selected subset
+```
+
+#### 4.1.4 Property Analysis Tab
+**Multi-Property Visualization:**
+- Parallel coordinates plot
+- Radar charts for selected molecules
+- Property distribution histograms
+- Pareto frontier visualization (MOO)
+- Correlation matrix heatmap
+
+#### 4.1.5 Docking Results Tab
+**Comprehensive Binding Analysis:**
+```
+┌─────────────────┬─────────────────┐
+│ 3D Pose Viewer  │ 2D Interactions │
+│                 │                 │
+│ [Protein+Ligand]│ [Diagram View]  │
+│                 │                 │
+├─────────────────┴─────────────────┤
+│ Binding Metrics:                  │
+│ Docking Score: -8.7 kcal/mol      │
+│ H-bonds: 3 | Hydrophobic: 5       │
+│ [Download Pose] [PyMOL Script]    │
+└───────────────────────────────────┘
+```
+
+#### 4.1.6 SAR Analysis Tab
+**Structure-Activity Relationships:**
+- MMP transformation network
+- Activity cliffs visualization
+- R-group analysis table
+- Transformation frequency matrix
+
+### 4.2 Results Table
+**Enhanced Data Table:**
+```
+┌─────┬────────────┬──────┬──────┬──────┬────────┬─────────┐
+│ Sel │ Structure  │ Sim  │ NLL  │ QED  │ Dock   │ Actions │
+├─────┼────────────┼──────┼──────┼──────┼────────┼─────────┤
+│ ☐   │ [Mol-001]  │ 0.92 │ 5.3  │ 0.67 │ -9.2   │ [⋮]     │
+│ ☐   │ [Mol-002]  │ 0.89 │ 6.1  │ 0.71 │ -8.9   │ [⋮]     │
+└─────┴────────────┴──────┴──────┴──────┴────────┴─────────┘
+
+[Export Selected] [Compare] [Dock Selected] [Save Set]
+```
+
+---
+
+## 5. Advanced Features
+
+### 5.1 Workflow Integration
+
+**Cross-Mode Navigation:**
+- "Explore Neighbors" button in any result
+- "Optimize Further" to switch modes
+- Workflow chaining capabilities
+
+### 5.2 Collaboration Features
+```
+┌─────────────────────────────────────────┐
+│         PROJECT WORKSPACE               │
+├─────────────────────────────────────────┤
+│ Project: Lead_Opt_CDK2                  │
+│ Team: [3 members] [+ Invite]            │
+│                                         │
+│ Saved Sets:                             │
+│ • Initial_Hits (45 molecules)           │
+│ • Round_2_Optimized (127 molecules)    │
+│ • Final_Candidates (12 molecules)      │
+│                                         │
+│ [Share Project] [Export Report]         │
+└─────────────────────────────────────────┘
+```
+
+### 5.3 Analysis Pipeline
+**Automated Workflows:**
+1. Generate → Filter → Dock → Rank
+2. Import Series → Find Neighbors → SAR Analysis
+3. Multi-objective Optimization → Pareto Selection
+
+---
+
+## 6. Technical Specifications
+
+### 6.1 Performance Requirements
+- Handle up to 100,000 molecules in results
+- Real-time visualization for <10,000 molecules
+- Progressive loading for large datasets
+- Background processing for long-running tasks
+
+### 6.2 Data Management
+- Session persistence with IndexedDB
+- Cloud sync for registered users
+- Automatic backup of configurations
+- Result caching for repeated queries
+
+### 6.3 Export Capabilities
+**Formats Supported:**
+- Chemical: SDF, MOL2, SMILES (single/batch)
+- Data: CSV, JSON, Excel
+- Reports: PDF, HTML
+- Images: PNG, SVG, High-res TIFF
+- Projects: ZIP archive with all data
+
+---
+
+## 7. User Experience Enhancements
+
+### 7.1 Contextual Help System
+- Hover tooltips for all parameters
+- "?" icons linking to documentation
+- Integrated glossary panel
+- Video tutorials for each mode
+
+### 7.2 Keyboard Shortcuts
+- `Ctrl+Enter`: Generate molecules
+- `Ctrl+S`: Save configuration
+- `Ctrl+E`: Export results
+- `Tab`: Navigate between panels
+- `Space`: Toggle molecule selection
+
+### 7.3 Accessibility Features
+- High contrast mode
+- Keyboard-only navigation
+- Screen reader compatibility
+- Customizable color schemes
+- Font size controls
+
+---
+
+## 8. Implementation Roadmap
+
+### Phase 1: Core Integration (Months 1-2)
+- Integrate Neighborhood Explorer mode
+- Basic transformer model connectivity
+- Enhanced results table
+
+### Phase 2: Advanced Visualization (Months 3-4)
+- 3D chemical space explorer
+- Enhanced docking visualization
+- SAR analysis tools
+
+### Phase 3: Collaboration Features (Months 5-6)
+- Multi-user workspaces
+- Project sharing
+- Advanced export options
+
+### Phase 4: Optimization & Polish (Month 7)
+- Performance optimization
+- UI/UX refinements
+- Comprehensive testing
+
+---
+
+## 9. Success Metrics
+
+### User Engagement
+- Average session duration >30 minutes
+- >80% task completion rate
+- <5% error rate in molecule generation
+
+### Scientific Impact
+- Number of molecules explored per session
+- Quality of generated candidates (QED >0.6)
+- Successful lead optimization cases
+
+### Platform Performance
+- <2s response time for standard operations
+- >99% uptime
+- <1% failed generation attempts
+
+---
+
+## 10. Future Enhancements
+
+### Planned Features
+1. **AI Assistant**: Natural language queries for molecule generation
+2. **Automated SAR**: Machine learning-based SAR insights
+3. **Cloud Computing**: Distributed processing for large jobs
+4. **Mobile Companion**: iOS/Android app for result viewing
+5. **Plugin System**: Third-party tool integration
+
+### Research Integration
+- Direct connection to electronic lab notebooks
+- Integration with synthesis planning tools
+- Automated ordering of selected compounds
+- Clinical trial data integration
+
+---
+
+This comprehensive design specification provides a complete blueprint for creating a cutting-edge molecular design platform that seamlessly combines REINVENT workflows with transformer-based molecular optimization.

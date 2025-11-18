@@ -1,0 +1,117 @@
+## Replit Prompt for REINVENT Molecular Optimization Web App
+
+```
+Create a Next.js TypeScript web application for molecular optimization using REINVENT. The app should have a modern, scientific interface with real-time SMILES visualization and multi-objective optimization controls.
+
+## Tech Stack:
+- Next.js 14 with TypeScript
+- Ant Design (antd) for UI components
+- 3Dmol.js for 3D molecular visualization
+- RDKit.js for SMILES validation and 2D structure generation
+- Plotly.js for data visualization (Pareto frontier, radar charts)
+- Tailwind CSS for additional styling
+- React Hook Form for form management
+
+## Core Features to Implement:
+
+### 1. Main Layout
+Create a single-page application with these sections:
+- Header with app title "REINVENT Molecular Optimizer"
+- Left panel (40% width): Input controls
+- Right panel (60% width): Visualization and results
+
+### 2. SMILES Input Section (Top of left panel)
+- Large text input with placeholder "Enter SMILES notation..."
+- Real-time validation indicator (green checkmark for valid, red X for invalid)
+- Example SMILES buttons: "Aspirin", "Ibuprofen", "Caffeine"
+- Below input: Live-updating molecular properties (MW, LogP, TPSA, HBD, HBA)
+
+### 3. Structure Visualization (Top of right panel)
+- Tabs for "2D Structure" and "3D Structure"
+- 2D view: Display molecular structure using RDKit.js
+- 3D view: Interactive 3D model using 3Dmol.js with rotation controls
+- Download buttons for PNG/SDF export
+
+### 4. Multi-Objective Configuration (Middle of left panel)
+Create an accordion/collapsible section with:
+
+Model Selection:
+- Radio group: "Autoregressive" vs "GflowNet"
+- Number of molecules to generate (slider: 1-100)
+
+Property Objectives (each with enable checkbox, weight slider, and min/max range):
+- Molecular Weight: Range slider (150-500 Da)
+- LogP: Range slider (-2 to 5)
+- TPSA: Range slider (0-140 Å²)
+- Solubility: Range slider with "Model-based" label
+- Binding Affinity: Range slider with target selection dropdown
+
+Each objective should show:
+- Enable/disable checkbox
+- Importance weight (0-1 slider)
+- Desired range (dual-handle range slider)
+- Current value from input SMILES (if provided)
+
+### 5. Advanced Options (Bottom of left panel)
+Collapsible section with:
+- Similarity to seed structure (0-1 slider)
+- Number of iterations (100-1000)
+- Random seed input
+- Diversity penalty (0-1 slider)
+
+### 6. Generation Controls
+- Large "Generate Molecules" button (green, prominent)
+- "Reset All" button
+- "Save Configuration" button
+
+### 7. Results Section (Bottom of right panel)
+Initially hidden, shows after generation:
+- Progress bar during generation
+- Results table with columns: Structure (2D), SMILES, MW, LogP, TPSA, Score
+- Pareto frontier plot (if multiple objectives)
+- Export buttons: CSV, SDF, JSON
+
+### 8. Visual Design Requirements:
+- Clean, scientific aesthetic with white background
+- Blue accent color (#3B82F6) for primary actions
+- Gray borders (#E5E7EB) for input fields
+- Smooth animations for all interactions
+- Loading skeletons while data loads
+- Tooltips explaining each parameter
+
+### 9. Interactivity Requirements:
+- Debounced SMILES validation (300ms delay)
+- Live property calculation as user types
+- Slider values update in real-time
+- 3D structure auto-rotates slowly
+- Hover effects on all interactive elements
+- Keyboard shortcuts (Cmd/Ctrl+Enter to generate)
+
+### 10. Mock Data:
+For the demo, implement mock generation that:
+- Shows loading state for 2-3 seconds
+- Returns 10 random variations of the input SMILES
+- Calculates mock properties within the specified ranges
+- Displays results in the table
+
+### 11. Error Handling:
+- Invalid SMILES: Show red border and error message
+- Network errors: Show toast notification
+- Empty input: Disable generate button
+- Invalid ranges: Highlight in red and show tooltip
+
+### 12. Responsive Design:
+- On mobile: Stack panels vertically
+- Simplify 3D view to 2D only on small screens
+- Make sliders touch-friendly
+- Collapsible sections for space saving
+
+Include example SMILES for testing:
+- Aspirin: CC(=O)OC1=CC=CC=C1C(=O)O
+- Ibuprofen: CC(C)CC1=CC=C(C=C1)C(C)C(=O)O
+- Caffeine: CN1C=NC2=C1C(=O)N(C(=O)N2C)C
+
+Make the UI intuitive for medicinal chemists with clear labels, helpful tooltips, and a logical flow from input to results. Use loading states, animations, and micro-interactions to create a polished, professional feel.
+```
+
+This prompt will create a functional prototype with all the features we discussed. The app will have real-time SMILES visualization, multi-objective constraint builders, and a professional scientific interface. You can paste this into Replit and it should generate a working application that demonstrates the REINVENT web interface concepts.

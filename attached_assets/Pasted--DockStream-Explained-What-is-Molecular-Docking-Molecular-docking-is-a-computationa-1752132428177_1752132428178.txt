@@ -1,0 +1,212 @@
+## DockStream Explained
+
+### **What is Molecular Docking?**
+
+**Molecular docking** is a computational method that predicts how a small molecule (drug) binds to a protein target:
+- **Purpose**: Estimate binding affinity and pose (orientation)
+- **Output**: Docking score (predicted binding strength, usually in kcal/mol)
+- **Use**: Virtual screening, lead optimization, understanding drug-target interactions
+
+### **What is DockStream?**
+
+DockStream is a **docking wrapper/interface** that standardizes multiple docking programs:
+
+```
+REINVENT → DockStream → Multiple Docking Engines
+                ↓
+         AutoDock Vina
+         Glide (Schrödinger)
+         AutoDock-GPU
+         rDock
+         Others...
+```
+
+### **Why DockStream Matters for REINVENT**
+
+**1. Unified Interface**
+```python
+# Without DockStream - different APIs for each tool
+vina_score = run_autodock_vina(molecule, protein)
+glide_score = run_glide_docking(molecule, protein)
+rdock_score = run_rdock(molecule, protein)
+
+# With DockStream - single interface
+docking_score = dockstream.dock(
+    molecule=generated_smiles,
+    target="5NIX",  # PDB ID
+    backend="vina"  # or "glide", "rdock", etc.
+)
+```
+
+**2. Integration with Multi-Objective Optimization**
+```javascript
+// In REINVENT objectives configuration
+objectives = {
+    "molecular_weight": { range: [300, 500], weight: 0.2 },
+    "logp": { range: [2, 4], weight: 0.2 },
+    "docking_score": { 
+        target: "kinase_5NIX", 
+        threshold: -8.0,  // kcal/mol
+        weight: 0.6,      // High importance
+        backend: "vina"
+    }
+}
+```
+
+### **How It Works in the Pipeline**
+
+```
+1. REINVENT generates molecule (SMILES)
+         ↓
+2. Convert to 3D structure
+         ↓
+3. DockStream prepares protein & ligand
+         ↓
+4. Run docking simulation
+         ↓
+5. Return score to REINVENT
+         ↓
+6. Use score in optimization
+```
+
+### **For Your Web App - What This Means**
+
+**UI Components Needed:**
+
+1. **Target Selection**
+```javascript
+// Dropdown or search interface
+<Select placeholder="Select protein target">
+  <Option value="5NIX">Kinase - CDK2 (PDB: 5NIX)</Option>
+  <Option value="4MQT">EGFR Kinase (PDB: 4MQT)</Option>
+  <Option value="custom">Upload Custom PDB...</Option>
+</Select>
+```
+
+2. **Docking Parameters**
+```javascript
+// Configuration panel
+{
+  "docking_enabled": true,
+  "target_protein": "5NIX",
+  "binding_site": "active_site",  // or custom coordinates
+  "docking_backend": "vina",      // or "glide", "rdock"
+  "exhaustiveness": 8,            // Search thoroughness
+  "num_poses": 10,                // Conformations to try
+  "score_threshold": -7.0         // Minimum binding score
+}
+```
+
+3. **Results Display**
+```javascript
+// Docking results in the UI
+{
+  "molecule_id": "mol_001",
+  "smiles": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+  "docking_score": -8.5,        // kcal/mol
+  "binding_affinity": "320 nM",  // Converted from score
+  "pose_rmsd": 1.2,             // Accuracy measure
+  "interactions": [
+    "H-bond with ASP123",
+    "Hydrophobic with LEU456"
+  ]
+}
+```
+
+### **Practical Example for REINVENT**
+
+**Use Case: Design Selective Kinase Inhibitors**
+
+```javascript
+// Multi-target docking for selectivity
+const selectivityObjective = {
+  "target_kinase": {
+    protein: "CDK2_5NIX",
+    desired_score: -9.0,  // Strong binding
+    weight: 0.5
+  },
+  "off_target_1": {
+    protein: "CDK4_2W96",
+    desired_score: -5.0,  // Weak binding (avoid)
+    weight: 0.25
+  },
+  "off_target_2": {
+    protein: "CDK6_1XO2", 
+    desired_score: -5.0,  // Weak binding (avoid)
+    weight: 0.25
+  }
+}
+
+// REINVENT optimizes for:
+// High score on target + Low scores on off-targets = Selective inhibitor
+```
+
+### **Performance Considerations**
+
+**Docking is computationally expensive:**
+- Single docking: 10-60 seconds
+- 100 molecules × 3 targets = 300 dockings = 15-50 minutes
+
+**Solutions for Web App:**
+1. **Async Processing**: Queue docking jobs
+2. **Caching**: Store results for common molecules
+3. **Approximations**: Fast scoring first, detailed docking later
+4. **Cloud GPUs**: Parallel docking on GPU clusters
+
+### **Web App Implementation Strategy**
+
+```javascript
+// API endpoint for docking-enabled generation
+POST /api/generate-with-docking
+{
+  "smiles_input": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+  "objectives": {
+    "molecular_properties": {...},
+    "docking": {
+      "enabled": true,
+      "targets": ["5NIX"],
+      "min_score": -7.0
+    }
+  }
+}
+
+// Response includes docking results
+{
+  "molecules": [{
+    "smiles": "...",
+    "properties": {...},
+    "docking_results": {
+      "5NIX": {
+        "score": -8.5,
+        "pose_id": "pose_001",
+        "confidence": "high"
+      }
+    }
+  }]
+}
+```
+
+### **UI Flow for Docking Integration**
+
+1. **Enable Docking** (toggle switch)
+2. **Select Target** (dropdown or PDB upload)
+3. **Set Threshold** (slider: -12 to 0 kcal/mol)
+4. **View Results** (table with scores, 3D pose viewer)
+5. **Export** (includes docking poses as SDF)
+
+### **Visual Feedback in UI**
+
+```javascript
+// Color coding for docking scores
+function getDockingScoreColor(score) {
+  if (score < -9) return "#00C851";      // Excellent (green)
+  if (score < -7) return "#ffbb33";      // Good (amber)
+  if (score < -5) return "#ff4444";      // Fair (red)
+  return "#868686";                       // Poor (gray)
+}
+
+// Progress indicator
+"Generating molecules... (3/10 docked)"
+```
+
+DockStream essentially makes docking accessible as just another objective in REINVENT's multi-objective optimization, allowing the system to generate molecules that not only have good properties but also bind well to specific protein targets.

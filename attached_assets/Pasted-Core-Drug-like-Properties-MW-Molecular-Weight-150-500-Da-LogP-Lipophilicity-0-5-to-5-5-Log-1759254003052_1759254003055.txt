@@ -1,0 +1,79 @@
+Core Drug-like Properties
+
+MW (Molecular Weight) - 150-500 Da
+LogP (Lipophilicity) - -0.5 to 5.5
+LogD (Distribution Coefficient) - pH-dependent lipophilicity
+TPSA (Topological Polar Surface Area) - 20-140 Ų
+HBD (Hydrogen Bond Donors) - 0-5
+HBA (Hydrogen Bond Acceptors) - 0-10
+
+ADMET Properties
+
+Solubility (LogS) - Aqueous solubility
+Caco-2 Permeability - Intestinal absorption
+BBB Penetration - Blood-brain barrier permeability
+hERG Inhibition - Cardiac toxicity risk
+CYP450 Inhibition - Drug-drug interaction potential
+Plasma Protein Binding - Free drug concentration
+Half-life (T½) - Drug elimination rate
+Bioavailability (%F) - Oral absorption efficiency
+
+Structural Properties
+
+Rotatable Bonds - Molecular flexibility (0-10)
+Aromatic Rings - Count of aromatic systems
+Fsp³ (Fraction sp³) - 3D complexity measure
+Chiral Centers - Stereochemical complexity
+Ring Count - Total number of rings
+Largest Ring Size - Macrocycle detection
+
+Synthetic Feasibility
+
+SA Score - Synthetic accessibility (1-10)
+Retrosynthetic Score - Ease of synthesis planning
+Complexity Score - Molecular complexity
+MCE-18 - Medicinal chemistry evolution score
+
+Safety & Toxicity
+
+AMES Mutagenicity - Genotoxicity prediction
+PAINS Alerts - Pan-assay interference compounds
+Reactive Groups - Potentially toxic substructures
+Skin Sensitization - Allergenic potential
+LD50 - Acute toxicity estimate
+
+Target-Specific Properties
+
+Docking Score - Predicted binding affinity
+Selectivity Index - Target vs off-target ratio
+Residence Time - Drug-target dissociation
+IC50/EC50 - Potency measures
+Ki/Kd - Binding affinity constants
+
+Advanced Descriptors
+
+QED - Quantitative estimate of drug-likeness (0-1)
+MPO Score - Multi-parameter optimization
+CNS MPO - CNS drug-likeness score
+Ligand Efficiency - Potency per heavy atom
+LipE - Lipophilic efficiency (pIC50 - LogP)
+
+Physical Properties
+
+pKa - Ionization constants
+PSA - Polar surface area
+Refractivity - Molecular polarizability
+Volume - Van der Waals volume
+
+Machine Learning Features
+
+ECFP Fingerprints - Extended connectivity
+MACCS Keys - Structural keys (166 bits)
+Pharmacophore Features - 3D binding patterns
+Graph Descriptors - Topology-based features
+
+Rule-Based Filters
+
+Lipinski's Rule of 5 - Oral drug-likeness
+Veber Rules - Oral bioavailability
+REOS Filter - Rapid elimination of swill
